@@ -54,23 +54,23 @@ export function ConsultationForm({ selectedService, selectedPlan, onServiceChang
     <form className="consultation-form" onSubmit={handleSubmit} noValidate>
       <div className="form-grid">
         <div className="form-field">
-          <label htmlFor="name">Nama</label>
-          <input id="name" name="name" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+          <label htmlFor="name">Nama lengkap <span>(wajib)</span></label>
+          <input id="name" name="name" autoComplete="name" placeholder="Nama Anda" aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
           {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
         </div>
         <div className="form-field">
-          <label htmlFor="businessName">Nama usaha</label>
-          <input id="businessName" name="businessName" autoComplete="organization" aria-invalid={Boolean(errors.businessName)} aria-describedby={errors.businessName ? 'business-error' : undefined} />
+          <label htmlFor="businessName">Nama usaha <span>(wajib)</span></label>
+          <input id="businessName" name="businessName" autoComplete="organization" placeholder="Contoh: Kedai Rasa" aria-required="true" aria-invalid={Boolean(errors.businessName)} aria-describedby={errors.businessName ? 'business-error' : undefined} />
           {errors.businessName && <span className="field-error" id="business-error">{errors.businessName}</span>}
         </div>
         <div className="form-field">
-          <label htmlFor="whatsapp">Nomor WhatsApp</label>
-          <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={Boolean(errors.whatsapp)} aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined} />
+          <label htmlFor="whatsapp">Nomor WhatsApp <span>(wajib)</span></label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="Contoh: 081234567890" aria-required="true" aria-invalid={Boolean(errors.whatsapp)} aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined} />
           {errors.whatsapp && <span className="field-error" id="whatsapp-error">{errors.whatsapp}</span>}
         </div>
         <div className="form-field">
-          <label htmlFor="serviceId">Layanan yang dibutuhkan</label>
-          <select id="serviceId" name="serviceId" value={selectedService} onChange={(event) => onServiceChange(event.target.value)} aria-invalid={Boolean(errors.serviceId)} aria-describedby={errors.serviceId ? 'service-error' : undefined}>
+          <label htmlFor="serviceId">Layanan yang dibutuhkan <span>(wajib)</span></label>
+          <select id="serviceId" name="serviceId" value={selectedService} onChange={(event) => onServiceChange(event.target.value)} aria-required="true" aria-invalid={Boolean(errors.serviceId)} aria-describedby={errors.serviceId ? 'service-error' : undefined}>
             <option value="">Pilih layanan</option>
             {services.map((service) => <option key={service.id} value={service.id}>{service.name}</option>)}
           </select>
@@ -84,14 +84,15 @@ export function ConsultationForm({ selectedService, selectedPlan, onServiceChang
           </select>
         </div>
         <div className="form-field form-field-wide">
-          <label htmlFor="description">Ceritakan kebutuhan usaha</label>
-          <textarea id="description" name="description" rows={4} maxLength={1000} placeholder="Contoh: Saya ingin membuat website katalog untuk kedai saya." aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? 'description-error' : undefined} />
+          <label htmlFor="description">Ceritakan kebutuhan usaha <span>(wajib)</span></label>
+          <textarea id="description" name="description" rows={4} maxLength={1000} placeholder="Contoh: Saya ingin membuat website katalog untuk kedai saya." aria-required="true" aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? 'description-error' : undefined} />
           {errors.description && <span className="field-error" id="description-error">{errors.description}</span>}
         </div>
       </div>
+      <p className="privacy-note">Informasi ini digunakan untuk menyusun pesan konsultasi WhatsApp. Data tidak disimpan di website ini.</p>
       <div className="form-submit-row">
         <button className="button button-primary" type="submit" disabled={isPreparing}>{isPreparing ? 'Membuka WhatsApp...' : 'Submit pesan konsultasi'} <ArrowUpRight size={16} aria-hidden="true" /></button>
-        <p>Data tidak disimpan di website ini.</p>
+
       </div>
       {feedback && <p className="form-feedback" role="status"><MessageCircle size={17} aria-hidden="true" />{feedback}</p>}
     </form>

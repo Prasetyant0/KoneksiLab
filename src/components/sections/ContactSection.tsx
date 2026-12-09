@@ -26,8 +26,8 @@ export function ContactSection({ initialService = '', initialPlan = '' }: Contac
   }
 
   return (
-    <section className="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div className="container contact-grid">
+    <section className="section contact-section" aria-labelledby="contact-title">
+      <div className="container contact-grid" id="contact">
         <div className="contact-copy">
           <p className="eyebrow">Konsultasi</p>
           <h2 id="contact-title">Ceritakan apa yang sedang dibutuhkan usaha Anda.</h2>

@@ -6,7 +6,7 @@ import { pricingPlans } from './pricing';
 
 test('navigation targets existing page sections', () => {
   const sectionIds = new Set(['home', 'services', 'pricing', 'about', 'contact']);
-  assert.deepEqual(navigation.map((item) => item.href), ['#services', '#pricing', '#about', '#contact']);
+  assert.deepEqual(navigation.map((item) => item.href), ['#services', '#about', '#pricing', '#contact']);
   for (const item of navigation) assert.ok(sectionIds.has(item.href.slice(1)));
 });
 

@@ -7,8 +7,8 @@ type PricingSectionProps = { onConsult: (planId: string) => void };
 
 export function PricingSection({ onConsult }: PricingSectionProps) {
   return (
-    <section className="section pricing-section" id="pricing" aria-labelledby="pricing-title">
-      <div className="container">
+    <section className="section pricing-section" aria-labelledby="pricing-title">
+      <div className="container" id="pricing">
         <div className="section-heading pricing-heading">
           <div><p className="eyebrow">Harga awal</p><h2 id="pricing-title">Mulai dengan kisaran yang jelas.</h2></div>
           <p>Angka berikut membantu memberi gambaran awal. Ruang lingkup dibicarakan sebelum penawaran akhir.</p>

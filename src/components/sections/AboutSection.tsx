@@ -4,12 +4,12 @@ import { reasons } from '../../data/content';
 
 export function AboutSection() {
   return (
-    <section className="section about-section" id="about" aria-labelledby="about-title">
-      <div className="container about-grid">
+    <section className="section about-section" aria-labelledby="about-title">
+      <div className="container about-grid" id="about">
         <div className="about-statement">
           <p className="eyebrow">Tentang KoneksiLab</p>
           <h2 id="about-title">Usaha lokal punya banyak hal untuk dikerjakan. Urusan digital seharusnya lebih terarah.</h2>
-          <a className="text-link" href="#contact">Diskusikan kebutuhan usaha</a>
+
         </div>
         <div className="about-copy">
           <p className="about-lede">{business.name} membantu UMKM mengatur kebutuhan digital yang sering berjalan sendiri-sendiri: website, koneksi jaringan, dan bantuan teknis.</p>
