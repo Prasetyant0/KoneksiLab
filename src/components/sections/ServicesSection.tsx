@@ -9,8 +9,8 @@ type ServicesSectionProps = { onConsult: (serviceId: string) => void };
 
 export function ServicesSection({ onConsult }: ServicesSectionProps) {
   return (
-    <section className="section services-section" id="services" aria-labelledby="services-title">
-      <div className="container">
+    <section className="section services-section" aria-labelledby="services-title">
+      <div className="container" id="services">
         <div className="section-heading services-heading">
           <div><p className="eyebrow">Layanan</p><h2 id="services-title">Teknologi yang mendukung usaha sehari-hari.</h2></div>
           <p>Kebutuhan tiap usaha berbeda. Mulai dari satu layanan atau bicarakan beberapa kebutuhan sekaligus.</p>

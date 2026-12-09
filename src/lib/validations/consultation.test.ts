@@ -22,6 +22,11 @@ test('consultation schema rejects blank required fields', () => {
   assert.equal(result.success, false);
 });
 
+test('consultation schema rejects invalid service and package values', () => {
+  assert.equal(consultationSchema.safeParse({ ...validInput, serviceId: '' }).success, false);
+  assert.equal(consultationSchema.safeParse({ ...validInput, planId: 'unknown' }).success, false);
+});
+
 test('consultation schema rejects malformed WhatsApp numbers', () => {
   for (const whatsapp of ['12345678', '+62 812 abc', '081234567890123456789']) {
     assert.equal(consultationSchema.safeParse({ ...validInput, whatsapp }).success, false);
